@@ -1,0 +1,482 @@
+{
+  "info": {
+    "name": "Papelería - API de autenticación (AA5-EV02)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Pruebas del servicio de registro e inicio de sesión. Antes de repetir las pruebas, reinicie el servidor (los usuarios se guardan en memoria)."
+  },
+  "item": [
+    {
+      "name": "01 Estado del servicio",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}api/estado",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "estado"
+          ]
+        },
+        "description": "Comprueba que la API está activa."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Campo ok = true\", function () { pm.expect(pm.response.json().ok).to.eql(true); });",
+              "pm.test(\"Mensaje: funcionamiento\", function () { pm.expect(pm.response.json().mensaje).to.include(\"funcionamiento\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Registro correcto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"michel01\",\n  \"contrasena\": \"Clave123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}api/registro",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registro"
+          ]
+        },
+        "description": "Crea el usuario michel01."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Campo ok = true\", function () { pm.expect(pm.response.json().ok).to.eql(true); });",
+              "pm.test(\"Mensaje: registrado correctamente\", function () { pm.expect(pm.response.json().mensaje).to.include(\"registrado correctamente\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Registro con usuario repetido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"michel01\",\n  \"contrasena\": \"Clave123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}api/registro",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registro"
+          ]
+        },
+        "description": "El usuario ya fue creado en la prueba 02."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 409\", function () { pm.response.to.have.status(409); });",
+              "pm.test(\"Campo ok = false\", function () { pm.expect(pm.response.json().ok).to.eql(false); });",
+              "pm.test(\"Mensaje: ya existe\", function () { pm.expect(pm.response.json().mensaje).to.include(\"ya existe\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Registro con contraseña corta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"nuevo01\",\n  \"contrasena\": \"123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}api/registro",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registro"
+          ]
+        },
+        "description": "Contraseña de 3 caracteres."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Campo ok = false\", function () { pm.expect(pm.response.json().ok).to.eql(false); });",
+              "pm.test(\"Mensaje: entre 6 y 50\", function () { pm.expect(pm.response.json().mensaje).to.include(\"entre 6 y 50\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Registro con usuario inválido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"ab#\",\n  \"contrasena\": \"Clave123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}api/registro",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registro"
+          ]
+        },
+        "description": "Usuario con caracteres especiales y muy corto."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Campo ok = false\", function () { pm.expect(pm.response.json().ok).to.eql(false); });",
+              "pm.test(\"Mensaje: entre 4 y 20\", function () { pm.expect(pm.response.json().mensaje).to.include(\"entre 4 y 20\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Registro sin usuario",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contrasena\": \"Clave123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}api/registro",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "registro"
+          ]
+        },
+        "description": "Falta el campo usuario."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Campo ok = false\", function () { pm.expect(pm.response.json().ok).to.eql(false); });",
+              "pm.test(\"Mensaje: Se requieren\", function () { pm.expect(pm.response.json().mensaje).to.include(\"Se requieren\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Login correcto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"michel01\",\n  \"contrasena\": \"Clave123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "Credenciales correctas."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Campo ok = true\", function () { pm.expect(pm.response.json().ok).to.eql(true); });",
+              "pm.test(\"Mensaje: Autenticación satisfactoria\", function () { pm.expect(pm.response.json().mensaje).to.include(\"Autenticación satisfactoria\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Login con contraseña incorrecta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"michel01\",\n  \"contrasena\": \"OtraClave9\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "Contraseña equivocada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 401\", function () { pm.response.to.have.status(401); });",
+              "pm.test(\"Campo ok = false\", function () { pm.expect(pm.response.json().ok).to.eql(false); });",
+              "pm.test(\"Mensaje: Error en la autenticación\", function () { pm.expect(pm.response.json().mensaje).to.include(\"Error en la autenticación\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Login con usuario inexistente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"fantasma\",\n  \"contrasena\": \"Clave123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "El usuario no está registrado."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 401\", function () { pm.response.to.have.status(401); });",
+              "pm.test(\"Campo ok = false\", function () { pm.expect(pm.response.json().ok).to.eql(false); });",
+              "pm.test(\"Mensaje: Error en la autenticación\", function () { pm.expect(pm.response.json().mensaje).to.include(\"Error en la autenticación\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Login sin datos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "Cuerpo vacío."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Campo ok = false\", function () { pm.expect(pm.response.json().ok).to.eql(false); });",
+              "pm.test(\"Mensaje: Se requieren\", function () { pm.expect(pm.response.json().mensaje).to.include(\"Se requieren\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Ruta inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}api/otra",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "otra"
+          ]
+        },
+        "description": "Ruta que no existe."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Código de estado 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"Campo ok = false\", function () { pm.expect(pm.response.json().ok).to.eql(false); });",
+              "pm.test(\"Mensaje: no encontrada\", function () { pm.expect(pm.response.json().mensaje).to.include(\"no encontrada\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
