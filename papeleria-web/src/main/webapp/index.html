@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Papeleria - Inicio</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="barra">
+    <h1>Papeleria - Gestion de inventario</h1>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="productos">Productos</a>
+        <a href="productos?accion=nuevo">Nuevo producto</a>
+    </nav>
+</header>
+<main>
+    <h2>Modulo de productos (servlets + JSP)</h2>
+    <p>Esta pagina es HTML puro. Desde aqui se llama al servlet <code>/productos</code>.</p>
+
+    <h3>Buscar un producto (formulario con metodo GET)</h3>
+    <form class="busqueda" method="get" action="productos">
+        <label for="q">Codigo o nombre:</label>
+        <input type="text" id="q" name="q" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    <h3>Otras opciones</h3>
+    <ul>
+        <li><a href="productos">Ver todos los productos</a> (GET)</li>
+        <li><a href="productos?accion=nuevo">Registrar un producto nuevo</a> (formulario con POST)</li>
+    </ul>
+</main>
+<footer class="pie">SENA - Tecnologo en Analisis y Desarrollo de Software - Ficha 3336137</footer>
+</body>
+</html>

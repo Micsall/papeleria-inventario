@@ -1,0 +1,9 @@
+target/
+out/
+lib/
+src/main/resources/bd.properties
+*.class
+*.war
+.idea/
+.vscode/
+*.iml

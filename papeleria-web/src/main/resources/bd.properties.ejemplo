@@ -1,0 +1,5 @@
+# Copie este archivo con el nombre bd.properties y escriba su contrasena de MySQL.
+# El archivo bd.properties NO se sube a GitHub (esta en .gitignore).
+bd.url=jdbc:mysql://localhost:3306/papeleria_inventario?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Bogota
+bd.usuario=root
+bd.clave=ESCRIBA_AQUI_SU_CLAVE

@@ -1,0 +1,30 @@
+<%-- Fragmento comun (inclusion ESTATICA con la directiva include).
+     Cada pagina define antes la variable "titulo" y luego incluye este archivo. --%>
+<%!
+    /** Declaracion JSP: metodo auxiliar para escapar texto y evitar inyeccion de HTML (XSS). */
+    private String esc(Object valor) {
+        if (valor == null) {
+            return "";
+        }
+        return valor.toString().replace("&", "&amp;").replace("<", "&lt;")
+                .replace(">", "&gt;").replace("\"", "&quot;");
+    }
+%>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= esc(titulo) %> - Papeleria</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/estilo.css">
+</head>
+<body>
+<header class="barra">
+    <h1>Papeleria - Gestion de inventario</h1>
+    <nav>
+        <a href="${pageContext.request.contextPath}/index.html">Inicio</a>
+        <a href="${pageContext.request.contextPath}/productos">Productos</a>
+        <a href="${pageContext.request.contextPath}/productos?accion=nuevo">Nuevo producto</a>
+    </nav>
+</header>
+<main>
