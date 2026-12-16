@@ -1,0 +1,19 @@
+# Plantilla de configuracion. Copiela como application.properties
+# (en la misma carpeta) y escriba la clave de su MySQL.
+# application.properties NO se sube a GitHub porque tiene la clave.
+
+spring.application.name=papeleria
+
+# --- Conexion a MySQL ---
+spring.datasource.url=jdbc:mysql://localhost:3306/papeleria_inventario?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Bogota
+spring.datasource.username=root
+spring.datasource.password=ESCRIBA_AQUI_SU_CLAVE
+
+# --- JPA / Hibernate ---
+# none: Hibernate NO modifica las tablas (la base ya fue creada con los scripts SQL)
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.open-in-view=false
+spring.jpa.show-sql=false
+
+# --- Plantillas ---
+spring.thymeleaf.cache=false

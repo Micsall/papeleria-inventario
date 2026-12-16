@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fragmentos comunes</title>
+</head>
+<body>
+<!-- Fragmento: encabezado que se repite en todas las paginas -->
+<header class="barra" th:fragment="cabecera">
+    <h1>Papeleria - Gestion de inventario</h1>
+    <nav>
+        <a th:href="@{/productos}">Productos</a>
+        <a th:href="@{/productos/nuevo}">Nuevo producto</a>
+    </nav>
+</header>
+
+<!-- Fragmento: pie de pagina -->
+<footer class="pie" th:fragment="pie">
+    SENA - Tecnologo en Analisis y Desarrollo de Software - Ficha 3336137 - Spring Boot
+</footer>
+</body>
+</html>
