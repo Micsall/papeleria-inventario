@@ -1,0 +1,53 @@
+/* Estilos generales de la aplicación */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f6f8; color: #222; }
+.contenedor { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+/* Barra de navegación */
+.barra { background: #1f4e79; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; flex-wrap: wrap; gap: 8px; }
+.barra-titulo { font-weight: bold; font-size: 18px; }
+.barra-enlaces { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.barra-enlaces a { color: #cfe0f1; text-decoration: none; padding: 4px 6px; }
+.barra-enlaces a.active { color: #fff; border-bottom: 2px solid #fff; }
+.barra-usuario { font-size: 13px; opacity: 0.9; }
+
+/* Tarjetas y formularios */
+.tarjeta { background: #fff; border: 1px solid #d9dee3; border-radius: 6px; padding: 16px; margin: 12px 0; }
+.formulario { max-width: 460px; }
+.campo { display: flex; flex-direction: column; margin-bottom: 10px; }
+.campo label { font-size: 14px; margin-bottom: 3px; }
+.campo input, .campo select, .busqueda { padding: 8px; border: 1px solid #b8c0c8; border-radius: 4px; font-size: 14px; }
+.error-campo { color: #b00020; font-size: 12px; margin-top: 2px; }
+.casilla { display: block; margin-bottom: 10px; font-size: 14px; }
+.login { display: flex; flex-direction: column; align-items: center; }
+.nota { font-size: 13px; color: #555; text-align: center; }
+
+/* Botones */
+.boton { padding: 8px 14px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+.boton-normal { background: #1f4e79; color: #fff; }
+.boton-secundario { background: #e3e8ed; color: #222; }
+.boton-peligro { background: #b00020; color: #fff; }
+.boton:disabled { opacity: 0.5; cursor: not-allowed; }
+.acciones { display: flex; gap: 6px; }
+.herramientas { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
+
+/* Tablas */
+.tabla { width: 100%; border-collapse: collapse; background: #fff; margin-top: 10px; font-size: 14px; }
+.tabla th, .tabla td { border: 1px solid #d9dee3; padding: 8px; text-align: left; }
+.tabla th { background: #e8eef4; }
+.fila-alerta { background: #fff4e5; }
+
+/* Etiquetas, alertas y resumen */
+.etiqueta { padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+.etiqueta-activo { background: #d4edda; color: #1b5e20; }
+.etiqueta-inactivo { background: #e0e0e0; color: #555; }
+.alerta { padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+.alerta-exito { background: #d4edda; color: #1b5e20; }
+.alerta-error { background: #f8d7da; color: #8a1020; }
+.resumen { padding: 10px 14px; border-radius: 4px; margin: 10px 0; font-size: 14px; }
+.resumen-ok { background: #e8f5e9; }
+.resumen-alerta { background: #fff4e5; border: 1px solid #f0b46c; }
+
+/* Ventana de confirmación */
+.fondo-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; }
+.modal { background: #fff; padding: 20px; border-radius: 6px; max-width: 380px; }
