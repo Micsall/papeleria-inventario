@@ -1,0 +1,9 @@
+{
+  "name": "papeleria-api",
+  "version": "1.0.0",
+  "description": "API REST del software de gestión e inventario para una papelería (GA7-220501096-AA5-EV03)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node pruebas.js" },
+  "dependencies": { "bcryptjs": "^2.4.3", "express": "^4.19.2" },
+  "license": "ISC"
+}
